@@ -6,6 +6,8 @@ interceptors, and put it on the target. Points buy upgrades in three trees, and 
 missiles to choose from, each with an ability of its own on the `E` key. 100 sorties across
 10 theatres, from the Western Desert in 1942 to a V-2 launch tunnel in 1945.
 
+**Play it in a browser:** https://palladian17.github.io/thunderbolt/ (on a laptop: it needs a keyboard).
+
 ## The enemy shoots back
 
 The first five sorties are a clear run. From sortie 6 on, every level defends itself:
@@ -117,8 +119,8 @@ git -C dist/web -c credential.helper='!gh auth git-credential' push
 
 The live page changes a minute or so after the push.
 
-The game's source lives in a second, private repository, `PallaDian17/thunderbolt-source` (this
-folder). `dist/` is ignored there, so the two never mix: commits here change the source, and only a
+The game's source lives in a second, public repository, `PallaDian17/thunderbolt-source` (this
+folder), under the MIT licence. `dist/` is ignored there, so the two never mix: commits here change the source, and only a
 build and a push in `dist/web` change the live page.
 
 How it works:
@@ -291,3 +293,7 @@ Suggested CC0 sources from kenney.nl: Tanks, Pixel Shmup (planes, explosions), S
 Topdown Shooter and Isometric Buildings (structures), Particle Pack, Kenney Fonts. Put a TTF at
 `assets/fonts/thunderbolt.ttf` to replace the default font. Save data lives in
 `~/.thunderbolt/save.json` (override the folder with `THUNDERBOLT_SAVE_DIR`).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Play it at https://palladian17.github.io/thunderbolt/ (on a laptop: it needs a keyboard).
