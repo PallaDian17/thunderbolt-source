@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THUNDERBOLT</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0d10; color: #cfd6dd; overflow: hidden;
+                 font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    body { display: flex; align-items: center; justify-content: center; }
+    /* the game is 16:9: as large as fits the window */
+    #stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; background: #000; }
+    #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+    #world { pointer-events: none; }
+    #status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+              justify-content: center; gap: 14px; text-align: center; padding: 0 8%; background: #0b0d10; }
+    #status h1 { margin: 0; font-size: clamp(22px, 4vw, 44px); letter-spacing: 0.2em; color: #e8c468; }
+    #status p { margin: 0; font-size: clamp(12px, 1.4vw, 16px); line-height: 1.5; white-space: pre-wrap; }
+    #status.error p { color: #ff8a7a; text-align: left; }
+    #status[hidden] { display: none; }
+  </style>
+  <!-- The Python runtime. The hash makes the browser refuse the file if it is ever not the one this page was built for. -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js" crossorigin="anonymous"
+          integrity="sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo"></script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
+    <canvas id="world" width="1280" height="720"></canvas>
+    <div id="status"><h1>THUNDERBOLT</h1><p id="message">Loading…</p></div>
+  </div>
+  <script src="boot.js"></script>
+</body>
+</html>

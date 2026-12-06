@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+assets/_raw/
+.DS_Store
+# the built web folder is its own git checkout (the published page's repository)
+dist/
+# local backups and editor/assistant settings, which hold paths on this machine
+.backups/
+.claude/
