@@ -117,6 +117,10 @@ git -C dist/web -c credential.helper='!gh auth git-credential' push
 
 The live page changes a minute or so after the push.
 
+The game's source lives in a second, private repository, `PallaDian17/thunderbolt-source` (this
+folder). `dist/` is ignored there, so the two never mix: commits here change the source, and only a
+build and a push in `dist/web` change the live page.
+
 How it works:
 
 - The page loads Python itself: [Pyodide](https://pyodide.org) 314.0.8 with its builds of pygame
